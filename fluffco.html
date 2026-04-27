@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miracle Sheets | Silver-Infused Luxury</title>
+    <style>
+        :root {
+            --brand-primary: #0F2C59; /* Deep Navy Blue */
+            --brand-light: #E1ECEB; /* Soft Silver/Teal */
+            --cta-color: #D4AF37; /* Luxury Gold */
+            --cta-hover: #B5952F;
+            --text-main: #333333;
+            --text-muted: #555555;
+            --bg-white: #FFFFFF;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: #F8F9FA;
+            padding-bottom: 80px; 
+        }
+
+        /* Top Announcement Bar */
+        .announcement {
+            background-color: var(--brand-primary);
+            color: white;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #EAEAEA;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--brand-primary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* INCREASED PAGE CONTAINER SIZE */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            background: var(--bg-white);
+            margin-top: 30px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+        .hero-images {
+            flex: 1 1 600px;
+            background: #f4f4f4;
+        }
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            min-height: 500px;
+        }
+        .hero-content {
+            flex: 1 1 500px;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .reviews-badge {
+            color: #F59E0B;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        /* INCREASED TEXT SIZES */
+        .hero-title {
+            font-size: 3rem;
+            line-height: 1.15;
+            margin-bottom: 15px;
+            color: var(--brand-primary);
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+        .price-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .current-price {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: var(--brand-primary);
+            margin-right: 15px;
+        }
+        .old-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: #999;
+        }
+        .savings-tag {
+            margin-left: 15px;
+            background-color: #DEF7EC;
+            color: #03543F;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        /* FIXED BULLET ALIGNMENT */
+        .benefit-bullets {
+            list-style: none;
+            margin-bottom: 40px;
+            padding: 0;
+        }
+        .benefit-bullets li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 18px;
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+        .check-icon {
+            color: var(--cta-color);
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-right: 15px;
+            line-height: 1.3;
+        }
+        .bullet-text {
+            line-height: 1.4;
+        }
+        .bullet-text strong {
+            color: var(--brand-primary);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background-color: var(--cta-color);
+            color: #fff;
+            text-align: center;
+            padding: 22px 20px;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4);
+            text-transform: uppercase;
+        }
+        .btn:hover { background-color: var(--cta-hover); transform: translateY(-2px); }
+        .trust-icons {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* As Seen In Section */
+        .as-seen-in {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--brand-light);
+            margin-top: 60px;
+        }
+        .as-seen-in p {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--brand-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .logos {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #9CA3AF;
+        }
+
+        /* Problem & Solution (Advertorial) */
+        .story-section {
+            padding: 80px 20px;
+            background: var(--bg-white);
+        }
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .story-content h2 {
+            font-size: 2.6rem;
+            color: var(--brand-primary);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .story-content p {
+            font-size: 1.25rem;
+            margin-bottom: 25px;
+            color: #4A5568;
+            line-height: 1.8;
+        }
+        .highlight-box {
+            background: #FEF3C7;
+            border-left: 6px solid #F59E0B;
+            padding: 25px;
+            margin: 40px 0;
+            font-weight: bold;
+            color: #92400E;
+            font-size: 1.25rem;
+        }
+
+        /* Feature Grid */
+        .features {
+            padding: 80px 20px;
+            background: #F8F9FA;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .features h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            color: var(--brand-primary);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        .feature-card {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            color: var(--brand-primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--brand-primary);
+            color: #A0AEC0;
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 1rem;
+        }
+        footer a { color: #A0AEC0; margin: 0 15px; text-decoration: none; }
+        footer a:hover { color: #fff; }
+        .disclaimer { margin-top: 30px; font-size: 0.85rem; color: #718096; max-width: 900px; margin-left: auto; margin-right: auto; }
+
+        /* Mobile Sticky CTA */
+        .mobile-sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-white);
+            padding: 15px 20px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 1000;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 2.4rem; }
+            .hero-content { padding: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; margin-top: 0; border-radius: 0; }
+            .hero-content { padding: 30px 20px; }
+            .hero-title { font-size: 2.2rem; }
+            .current-price { font-size: 2.2rem; }
+            .story-content h2, .features h2 { font-size: 2rem; }
+            .story-content p, .feature-card p { font-size: 1.1rem; }
+            .mobile-sticky-cta { display: block; }
+            .hero .btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement">
+        🕒 SPRING SLEEP EVENT: Up to 45% Off + Free Shipping Ends Soon
+    </div>
+
+    <header>
+        <div class="logo">Miracle Comfort</div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-images">
+                <img src="https://m.media-amazon.com/images/I/51W-KVGg0iL.jpg" alt="Miracle Sheets on a Bed" class="main-image">
+            </div>
+
+            <div class="hero-content">
+                <div class="reviews-badge">★★★★★ 4.8/5 (25,000+ Reviews)</div>
+                <h1 class="hero-title">Sleep Cool, Clean, and Comfortable.</h1>
+                <p class="hero-subtitle">Silver-infused technology prevents 99.9% of bacterial growth and regulates your body temperature all night long.</p>
+                
+                <div class="price-row">
+                    <span class="current-price">$109.00</span>
+                    <span class="old-price">$199.00</span>
+                    <span class="savings-tag">Save 45%</span>
+                </div>
+
+                <ul class="benefit-bullets">
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span class="bullet-text"><strong>No More Night Sweats:</strong> Ultra-breathable fabric keeps you at the perfect temperature.</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span class="bullet-text"><strong>Stops Odors & Bacteria:</strong> Silver-ions eliminate acne-causing bacteria.</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span class="bullet-text"><strong>3x Less Laundry:</strong> Stays fresh and smells clean for up to 3 weeks.</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span class="bullet-text"><strong>Luxury Hotel Feel:</strong> Premium Supima cotton blend for ultimate softness.</span>
+                    </li>
+                </ul>
+
+                <a href="https://www.google.com/" class="btn">Shop The Sale Now</a>
+                
+                <div class="trust-icons">
+                    <span>✓ 30-Night Trial</span>
+                    <span>✓ Free Returns</span>
+                    <span>✓ 5-Year Warranty</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="as-seen-in">
+        <p>Featured & Recommended By</p>
+        <div class="logos">
+            <span>FORBES</span>
+            <span>GQ</span>
+            <span>MEN'S HEALTH</span>
+            <span>VOGUE</span>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div class="story-content">
+            <h2>Your Current Sheets Are Making You Break Out (And Sweat)</h2>
+            <p>Did you know that after just one week of sleeping, your traditional bed sheets have more bacteria than a toilet seat? This invisible bacteria is the leading cause of morning odors, night sweats, and body acne.</p>
+            
+            <div class="highlight-box">
+                Traditional cotton absorbs moisture and traps heat, creating a breeding ground for dust mites and bacteria. It's why you wake up feeling hot, sticky, and unrested.
+            </div>
+
+            <p><strong>The solution? Natural Silver.</strong></p>
+            <p>We spun natural, antibacterial silver ions directly into our premium Supima cotton threads. The result is the <em>Miracle Comfort Sheet Set</em>. It destroys bacteria on contact, meaning your sheets stay fresh 3x longer than traditional bedding, while actively wicking away body heat so you never wake up in a puddle of sweat again.</p>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Why 150,000+ Sleepers Made The Switch</h2>
+        <div class="grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧊</div>
+                <h3>Advanced Temperature Regulation</h3>
+                <p>Designed for hot sleepers. The breathable weave pulls heat away from your body, keeping you perfectly cool from dusk till dawn.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Clearer, Healthier Skin</h3>
+                <p>By eliminating the bacteria that naturally builds up on pillowcases, Miracle Comfort helps prevent clogged pores and morning breakouts.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧺</div>
+                <h3>Less Laundry, More Life</h3>
+                <p>Because they are self-cleaning and odor-resistant, you can wash these sheets 3x less frequently than regular bedding without them getting gross.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div style="margin-bottom: 25px;">
+            <a href="#">Shop Sheets</a> | 
+            <a href="#">Contact Us</a> | 
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Terms of Service</a> | 
+            <a href="#">Shipping & Returns</a>
+        </div>
+        <p>&copy; 2026 Miracle Comfort. All rights reserved.</p>
+        <p class="disclaimer">
+            This site is not a part of the Facebook website or Facebook Inc. Additionally, This site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc. Results may vary depending on individual use and washing habits.
+        </p>
+    </footer>
+
+    <div class="mobile-sticky-cta">
+        <a href="https://www.google.com/" class="btn" style="padding: 18px; font-size: 1.2rem;">Shop The Sale - Save 45%</a>
+    </div>
+
+</body>
+</html>
